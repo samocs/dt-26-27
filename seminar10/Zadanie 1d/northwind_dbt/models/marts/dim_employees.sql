@@ -1,0 +1,8 @@
+select
+    row_number() over (order by employee_id) as employee_key,
+    employee_id,
+    first_name,
+    last_name,
+    full_name,
+    birth_date
+from {{ ref('stg_employees') }}

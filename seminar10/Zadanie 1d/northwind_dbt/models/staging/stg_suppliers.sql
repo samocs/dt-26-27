@@ -1,0 +1,7 @@
+select
+    supplier_id,
+    trim(supplier_name) as supplier_name,
+    trim(contact_name)  as contact_name,
+    trim(city)          as city,
+    trim(country)       as country
+from {{ source('bronze', 'suppliers') }}
